@@ -45,7 +45,7 @@ check-run names stay `<caller-job> / Build Gate (requires 'Auto Build & Test' la
 | `test-project` | `solution` | What to test, if not the whole solution. |
 | `test-filter` | *(none)* | `--filter` expression, e.g. `Category!=Integration` to skip container tests on Windows. |
 | `extra-test-args` | *(none)* | Extra `dotnet test` arguments, split on whitespace. Double quotes group a value and are removed, e.g. `-- NUnit.Where="cat != Integration"`. |
-| `collect-coverage` | `false` | Collect Cobertura coverage (turns on tests too) and add a coverage summary to the job summary. The report tool also installs the .NET 8 SDK, after the test and pack steps. |
+| `collect-coverage` | `false` | Collect Cobertura coverage (turns on tests too) and add a coverage summary to the job summary. The report tool also installs the .NET 10 SDK, after the test and pack steps. |
 | `coverage-collector` | `Code Coverage;Format=cobertura` | `--collect` value. The default (Microsoft Code Coverage) ships with `Microsoft.NET.Test.Sdk`. Use `XPlat Code Coverage` for coverlet. |
 | `coverage-threshold` | `0` | Minimum merged **line** coverage %. `0` reports without enforcing. |
 | `coverage-assembly-filters` | *(none)* | ReportGenerator `-assemblyfilters`, e.g. `+Piper.*;-*.Tests`, so the threshold only counts the libraries you care about. |

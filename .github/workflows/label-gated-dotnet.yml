@@ -33,10 +33,10 @@ on:
         required: true
         type: string
       dotnet-version:
-        description: .NET SDK version (e.g. 8.0.x, 6.0.x)
+        description: .NET SDK version (e.g. 10.0.x, 8.0.x). Pass explicitly if you need a non-default SDK.
         required: false
         type: string
-        default: 8.0.x
+        default: 10.0.x
       configuration:
         description: Build configuration
         required: false
@@ -223,7 +223,7 @@ jobs:
 
       # ReportGenerator needs a supported (.NET 10+) runtime; callers may build on older SDKs.
       # Runs after Test and Pack so it can't change the SDK they use.
-      - name: Set up .NET 10 for ReportGenerator
+      - name: Set up .NET for ReportGenerator
         if: inputs.collect-coverage
         uses: actions/setup-dotnet@v4
         with:

@@ -38,14 +38,14 @@ check-run names stay `<caller-job> / Build Gate (requires 'Auto Build & Test' la
 |---|---|---|
 | `job-name` | `Build (.NET SDK)` | Check-run display name. Changing it renames the required check. |
 | `solution` | *(required)* | `.sln`/`.slnx`/`.csproj` to build. |
-| `dotnet-version` | `8.0.x` | .NET SDK version. |
+| `dotnet-version` | `10.0.x` | .NET SDK version. Callers relying on the default now get .NET 10; callers that need another SDK must pass `dotnet-version` explicitly. |
 | `configuration` | `Release` | Build/test/pack configuration. |
 | `runs-on` | `windows-2022` | Runner. Use `ubuntu-latest` for tests that need Linux containers (e.g. Testcontainers). |
 | `run-tests` | `false` | Run `dotnet test` after the build. Results (`.trx`) are uploaded as an artifact (see the naming note below). |
 | `test-project` | `solution` | What to test, if not the whole solution. |
 | `test-filter` | *(none)* | `--filter` expression, e.g. `Category!=Integration` to skip container tests on Windows. |
 | `extra-test-args` | *(none)* | Extra `dotnet test` arguments, split on whitespace. Double quotes group a value and are removed, e.g. `-- NUnit.Where="cat != Integration"`. |
-| `collect-coverage` | `false` | Collect Cobertura coverage (turns on tests too) and add a coverage summary to the job summary. The report tool also installs the .NET 8 SDK, after the test and pack steps. |
+| `collect-coverage` | `false` | Collect Cobertura coverage (turns on tests too) and add a coverage summary to the job summary. The report tool also installs a supported .NET SDK, after the test and pack steps. |
 | `coverage-collector` | `Code Coverage;Format=cobertura` | `--collect` value. The default (Microsoft Code Coverage) ships with `Microsoft.NET.Test.Sdk`. Use `XPlat Code Coverage` for coverlet. |
 | `coverage-threshold` | `0` | Minimum merged **line** coverage %. `0` reports without enforcing. |
 | `coverage-assembly-filters` | *(none)* | ReportGenerator `-assemblyfilters`, e.g. `+Piper.*;-*.Tests`, so the threshold only counts the libraries you care about. |
@@ -86,7 +86,7 @@ jobs:
   build:
     uses: BraunNAM/.github/.github/workflows/label-gated-dotnet.yml@main
     with:
-      job-name: Build & Test Piper (.NET 10)
+      job-name: Build & Test Piper
       solution: Piper.slnx
       dotnet-version: 10.0.x
       run-tests: true
@@ -99,7 +99,7 @@ jobs:
   integration:
     uses: BraunNAM/.github/.github/workflows/label-gated-dotnet.yml@main
     with:
-      job-name: Integration Tests Piper (.NET 10)
+      job-name: Integration Tests Piper
       solution: Piper.slnx
       dotnet-version: 10.0.x
       runs-on: ubuntu-latest

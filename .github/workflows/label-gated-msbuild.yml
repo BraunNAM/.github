@@ -102,8 +102,8 @@ jobs:
         env:
           TELERIK_NUGET_USERNAME: ${{ secrets.TELERIK_NUGET_USERNAME }}
           TELERIK_NUGET_PASSWORD: ${{ secrets.TELERIK_NUGET_PASSWORD }}
-                    NUGET_FEED_USERNAME: ${{ secrets.NUGET_FEED_USERNAME }}
-                    NUGET_FEED_TOKEN: ${{ secrets.NUGET_FEED_TOKEN }}
+          NUGET_FEED_USERNAME: ${{ secrets.NUGET_FEED_USERNAME }}
+          NUGET_FEED_TOKEN: ${{ secrets.NUGET_FEED_TOKEN }}
         run: nuget restore "${{ inputs.solution }}" -SolutionDirectory "${{ inputs.nuget-solution-directory }}"
 
       - name: Build

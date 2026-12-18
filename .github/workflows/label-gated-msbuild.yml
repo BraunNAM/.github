@@ -51,6 +51,21 @@ on:
           private NuGet feed. Exposed as an env var of the same name on the
           "Restore NuGet packages" step.
         required: false
+      NUGET_FEED_USERNAME:
+        description: >
+          Optional username for a private NuGet feed (e.g. GitHub Packages at
+          https://nuget.pkg.github.com/BraunNAM/index.json) referenced from the
+          caller's nuget.config via packageSourceCredentials as
+          %NUGET_FEED_USERNAME%. Exposed as an env var of the same name on the
+          "Restore NuGet packages" step only.
+        required: false
+      NUGET_FEED_TOKEN:
+        description: >
+          Optional token/PAT paired with NUGET_FEED_USERNAME (for GitHub
+          Packages, a PAT with read:packages). Referenced from nuget.config as
+          %NUGET_FEED_TOKEN%. Exposed as an env var of the same name on the
+          "Restore NuGet packages" step only.
+        required: false
       TELERIK_LICENSE:
         description: >
           Optional license key some commercial packages (e.g. Telerik's
@@ -87,6 +102,8 @@ jobs:
         env:
           TELERIK_NUGET_USERNAME: ${{ secrets.TELERIK_NUGET_USERNAME }}
           TELERIK_NUGET_PASSWORD: ${{ secrets.TELERIK_NUGET_PASSWORD }}
+                    NUGET_FEED_USERNAME: ${{ secrets.NUGET_FEED_USERNAME }}
+                    NUGET_FEED_TOKEN: ${{ secrets.NUGET_FEED_TOKEN }}
         run: nuget restore "${{ inputs.solution }}" -SolutionDirectory "${{ inputs.nuget-solution-directory }}"
 
       - name: Build

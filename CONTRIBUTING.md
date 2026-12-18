@@ -146,7 +146,7 @@ The caller passes them explicitly (`secrets: inherit` also works):
 ```
 
 Reusable-workflow secrets must be set in the caller repo (or org) secrets. The default
-`GITHUB_TOKEN` can't read packages from another repo's feed, so use a PAT.
+`GITHUB_TOKEN` usually can't read packages owned by another repo, so use a PAT.
 
 ## Governance & branch protection
 

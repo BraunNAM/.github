@@ -112,6 +112,42 @@ SDK default. Don't opt a repo into Microsoft.Testing.Platform mode (`"test": { "
 "Microsoft.Testing.Platform" }` in `global.json`) if it uses `run-tests`. xUnit v3, NUnit and MSTest
 all run under VSTest through their usual `*.runner.visualstudio`/adapter packages.
 
+### `label-gated-msbuild.yml` private NuGet feeds
+
+`nuget restore` runs with no credentials unless the caller passes optional secrets. They are exposed
+as env vars on the restore step only (never echoed). Omitting them changes nothing.
+
+| Secret | Env var | Use |
+|---|---|---|
+| `NUGET_FEED_USERNAME` | `NUGET_FEED_USERNAME` | Feed username (any non-empty value for a GitHub Packages PAT). |
+| `NUGET_FEED_TOKEN` | `NUGET_FEED_TOKEN` | Feed token. For GitHub Packages, a PAT with `read:packages`. |
+| `TELERIK_NUGET_USERNAME` / `TELERIK_NUGET_PASSWORD` | same | Existing; unchanged. |
+
+The feed itself is defined in the caller's `nuget.config`, which reads the env vars:
+
+```xml
+<packageSources>
+  <add key="braunnam" value="https://nuget.pkg.github.com/BraunNAM/index.json" />
+</packageSources>
+<packageSourceCredentials>
+  <braunnam>
+    <add key="Username" value="%NUGET_FEED_USERNAME%" />
+    <add key="ClearTextPassword" value="%NUGET_FEED_TOKEN%" />
+  </braunnam>
+</packageSourceCredentials>
+```
+
+The caller passes them explicitly (`secrets: inherit` also works):
+
+```yaml
+    secrets:
+      NUGET_FEED_USERNAME: ${{ secrets.NUGET_FEED_USERNAME }}
+      NUGET_FEED_TOKEN: ${{ secrets.NUGET_FEED_TOKEN }}
+```
+
+Reusable-workflow secrets must be set in the caller repo (or org) secrets. The default
+`GITHUB_TOKEN` usually can't read packages owned by another repo, so use a PAT.
+
 ## Governance & branch protection
 
 Repo-level governance (branch protection, required status checks, CODEOWNERS, merge settings) is
